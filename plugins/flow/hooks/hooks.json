@@ -1,0 +1,16 @@
+{
+  "description": "Tell the agent which worktree role it is in (coordinator, specs, feature) and the workflow rules, in repos that use flow.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/primer.sh\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

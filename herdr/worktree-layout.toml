@@ -1,0 +1,14 @@
+# herdr-plus worktree auto-layout, installed by agent-flow's install.sh as a wildcard: every
+# worktree herdr creates or opens (not the main checkout) gets these two tabs. A repo-specific
+# layout in the same directory still wins over this one.
+
+repo = "*"
+
+[[tabs]]
+name = "agent"
+command = "claude"
+
+[[tabs]]
+name = "terminal"
+# Runs the repo's .flow/setup if it has one; the shell stays open afterwards.
+command = "flow-setup"

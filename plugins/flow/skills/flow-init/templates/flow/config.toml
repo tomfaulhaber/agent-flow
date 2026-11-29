@@ -1,0 +1,10 @@
+# flow workflow config (agent-flow plugin). Read by the /flow:* skills and the session primer.
+# Keep values as simple `key = "value"` / arrays on one line: the shell scripts read it with sed.
+
+name = "myproject"              # display name
+main_branch = "main"            # the coordinator branch; features fast-forward onto it
+specs_branch = "specs"          # long-lived spec-writing branch; "" if the project has none
+spec_dir = "docs/specs"         # one spec per feature, plus a README with the maturity table
+spec_paths = ["docs/", ".claude/"]   # all a specs branch may change (/flow:spec-sync guard)
+never_commit = []               # globs /flow:land refuses to commit, e.g. ["dev.db*", "uploads/"]
+port_command = ""               # prints this worktree's dev-server port; "" if none

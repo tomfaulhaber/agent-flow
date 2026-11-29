@@ -1,0 +1,9 @@
+{
+  "name": "flow",
+  "version": "0.1.0",
+  "license": "MIT",
+  "description": "Worktree-per-epic workflow: herdr workspaces, beads issues, maturity-tagged specs, fast-forward landing. Active in repos that have a .flow/config.toml.",
+  "author": {
+    "name": "Tom Faulhaber"
+  }
+}

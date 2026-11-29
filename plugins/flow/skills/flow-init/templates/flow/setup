@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# Prepare this worktree. Run by the herdr terminal tab every time a worktree opens (flow-setup),
+# so it must be idempotent, and safe in the main checkout (never overwrite real data there).
+set -euo pipefail
+cd "$(git rev-parse --show-toplevel)"
+
+# Install dependencies, e.g.: uv sync -q / npm ci / cargo fetch
+
+# Throwaway data for linked worktrees only:
+# if [ "$(git rev-parse --path-format=absolute --git-dir)" != "$(git rev-parse --path-format=absolute --git-common-dir)" ] && [ ! -e dev.db ]; then
+#   cp "$(git rev-parse --path-format=absolute --git-common-dir)/../dev.db" dev.db
+# fi

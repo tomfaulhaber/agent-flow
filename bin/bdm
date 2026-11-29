@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+# bd list with each bead's spec maturity (see "Spec maturity" in plugins/flow/WORKFLOW.md).
+#
+#   bdm                              open, in-progress and deferred beads
+#   bdm --parent proj-abc            any other `bd list` filters pass through
+#
+# Maturity column: ready, draft, directional, or update (spec:update). An epic with children
+# shows "·": its maturity is on its children. Status marks are bd's own: ○ open,
+# ◐ in progress, ❄ deferred, ● blocked.
+set -euo pipefail
+
+command -v jq >/dev/null || { echo "bdm: needs jq" >&2; exit 1; }
+
+# Default to the statuses worth looking at, unless the caller picks their own.
+# ${args[@]+...} keeps an empty array safe under `set -u` in macOS's bash 3.2.
+args=("$@")
+if [[ " $* " != *" --status "* && " $* " != *" --status="* && " $* " != *" --all "* ]]; then
+  args=(--status open,in_progress,blocked,deferred ${args[@]+"${args[@]}"})
+fi
+
+# Children are indented under their parent, as far up as the parent is in the list: with
+# --parent, the listed children start at the left margin.
+bd list --json --limit 0 ${args[@]+"${args[@]}"} | jq -r '
+  (map({key: .id, value: .parent}) | from_entries) as $up |
+  def path: [., ($up[.] // empty | . as $p | if $up | has($p) then ($p | path[]) else empty end)];
+  map(. + {path: (.id | path | reverse)}) |
+  sort_by(.path | map(split(".") | map(tonumber? // .))) | .[] |
+  ([.labels[]? | select(startswith("spec:")) | sub("spec:"; "")] | join(",")) as $m |
+  [ ({"deferred": "❄", "in_progress": "◐", "blocked": "●", "closed": "✓"}[.status] // "○"),
+    ("  " * (.path | length - 1)) + .id,
+    "P\(.priority)",
+    (if $m != "" then $m elif .issue_type == "epic" then "·" else "ready" end),
+    (if .issue_type == "epic" then "[epic] " else "" end) + .title
+  ] | @tsv' |
+  column -t -s $'\t'

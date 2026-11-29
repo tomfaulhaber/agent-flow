@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# Every quality gate /flow:land must pass. Exit non-zero on any failure.
+set -euo pipefail
+cd "$(git rev-parse --show-toplevel)"
+
+# e.g.
+# uv run pytest
+# uv run ruff check . && uv run ruff format --check .

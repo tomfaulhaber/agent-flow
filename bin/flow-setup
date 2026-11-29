@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# Run by the herdr "terminal" tab when a worktree opens: the repo's own .flow/setup, if it has
+# one. Then the tab stays an ordinary shell. Repos without .flow/ get nothing.
+root=$(git rev-parse --show-toplevel 2>/dev/null) || exit 0
+setup="$root/.flow/setup"
+[ -x "$setup" ] || exit 0
+echo "flow-setup: running .flow/setup in $root"
+if (cd "$root" && "$setup"); then
+  echo "flow-setup: done"
+else
+  echo "flow-setup: .flow/setup failed (exit $?)" >&2
+fi

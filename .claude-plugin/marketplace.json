@@ -1,0 +1,15 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "agent-flow",
+  "description": "A worktree-per-epic workflow for coding agents: herdr workspaces, beads issues, maturity-tagged specs, fast-forward landing.",
+  "owner": {
+    "name": "Tom Faulhaber"
+  },
+  "plugins": [
+    {
+      "name": "flow",
+      "source": "./plugins/flow",
+      "description": "kickoff / land / retire / rekick / spec-sync / spec-backlog skills, plus a session primer that tells each agent which worktree role it is in."
+    }
+  ]
+}
