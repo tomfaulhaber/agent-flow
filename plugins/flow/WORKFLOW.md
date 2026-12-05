@@ -39,6 +39,8 @@ Rules every agent gets (the plugin's session primer repeats them):
   (`bd update <id> --append-notes`), never as a bd memory or a "resume point". Memories are
   shown to every worktree, so they're for facts that are true from anywhere.
 - Landing and syncing are local. Never push, pull or `bd dolt push` unless the user asks.
+  Pushing is how the user keeps a recoverable copy; see "Backing up, and picking up on another
+  machine" in the agent-flow README.
 
 ## Lifecycle
 

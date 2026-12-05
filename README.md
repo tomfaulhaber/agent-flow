@@ -110,17 +110,68 @@ It also offers to set up beads (`bd init`) and a specs README, and to register t
 
 Run several kickoffs at once. That's the point.
 
-## Joining a project that already uses flow
+## Backing up, and picking up on another machine
 
-If a project already has `.flow/`, do step 2 on your machine, then:
+flow assumes one machine at a time. Everything you need to carry on somewhere else (after a
+dead laptop, a fresh install, or a move) is either on your git remote or easy to rebuild, as
+long as you push the two things that live only on your machine until you do.
+
+### What lives where
+
+| what | where | how it gets off this machine |
+|---|---|---|
+| code on `main`, `.flow/`, specs | git | `git push`. Landing is local, so `main` is only as safe as your last push. |
+| beads (issues, notes, claims) | a Dolt DB in `.beads/`, shared by every worktree | `bd dolt push`. It stores the DB on your git remote, under `refs/dolt/data`, beside your code. |
+| feature branches not landed yet | local branches in `~/.herdr/worktrees/<repo>/` | nothing, unless you push them (`git push origin <branch>`) or land them first |
+| local data that isn't in git (a dev DB, uploads, ...) | the main checkout | nothing. Back it up your own way; the project's `.flow/notes.md` may say what it is. |
+| machine setup: herdr layout, the plugin, `flow-setup`, `bdm` | `~/.config`, `~/.claude`, `~/.local/bin` | nothing needed; `install.sh` rebuilds it |
+| kickoff prompts (for `/flow:rekick`) | each worktree's git dir | not needed; they go with the worktree |
+
+### Keeping a recoverable copy
+
+Whenever you want a checkpoint, for example after landing something, run this in the main
+checkout:
 
 ```bash
-git clone <project> ~/src/<project> && cd ~/src/<project>
-bd bootstrap     # restores the beads DB from the git remote (refs/dolt/data)
-.flow/setup      # dependencies; any local data that isn't in git, copy over by hand
+git push            # main (and any other branches you want kept)
+bd dolt push        # beads
 ```
 
-and open the main checkout in herdr.
+The skills never push for you. That's deliberate: publishing is your call. The first
+`bd dolt push` in a project asks to use your git `origin` as its remote. It records that in
+`.beads/config.yaml` as a small commit of its own, so push git once more afterwards.
+
+### Picking up on another machine
+
+1. Set up the machine: steps 1 and 2 of [Getting started](#getting-started).
+2. Restore the project:
+   ```bash
+   git clone <project> ~/src/<project> && cd ~/src/<project>
+   bd bootstrap     # restores the beads DB from the git remote (refs/dolt/data)
+   .flow/setup      # dependencies
+   ```
+   Copy over any local data that isn't in git.
+3. Open the main checkout in herdr (start `herdr` in the project directory).
+4. Resume work. Epics whose worktrees were lost still show as in progress, with a
+   `worktree: <branch> at <path>` note. `/flow:kickoff <epic>` ignores a note for a path that
+   no longer exists, so kick the epic off again. Anything that was landed and pushed is
+   already on `main`. If you pushed an unlanded branch, merge or rebase its commits into the
+   new worktree's branch.
+
+The same steps work for someone joining a project that already uses flow.
+
+### Switching between machines
+
+If you move between two machines, say a desktop and a laptop, rather than recovering from a
+lost one: push both before you leave one machine, and pull both when you arrive at the other.
+
+```bash
+git pull --ff-only
+bd dolt pull
+```
+
+Running flow on two machines *at the same time*, on the same project, isn't something it's
+designed for. Worktrees, branches and bead claims are all local to one machine.
 
 ## The commands
 
