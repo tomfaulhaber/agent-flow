@@ -65,8 +65,16 @@ setup. Use `install.sh` unless you only want to read the skills.
 
 In the project's main checkout (the original clone, on `main`, not a worktree):
 
-Open it as a workspace in herdr (`/flow:kickoff` needs the main checkout open there, since
-new worktrees are created from that workspace). In that workspace, start `claude` and run:
+It needs to be open as a herdr workspace, since `/flow:kickoff` creates new worktrees from
+it. If herdr isn't running yet, start it in the project directory and it opens the project as a
+workspace:
+
+```bash
+cd ~/src/myproject
+herdr
+```
+
+In that workspace, start `claude` and run:
 
 ```
 /flow:flow-init
